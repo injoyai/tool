@@ -1,0 +1,30 @@
+[package]
+name = "radiobar"
+version = "0.1.0"
+description = "radiobar - a minimal Tauri radio player"
+authors = ["radiobar"]
+edition = "2021"
+
+[lib]
+name = "radiobar_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rand = "0.8"
+reqwest = { version = "0.12", features = ["json", "gzip", "blocking"] }
+tokio = { version = "1", features = ["rt-multi-thread", "time", "sync", "macros"] }
+thiserror = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi", "Win32_UI_Input_KeyboardAndMouse"] }
