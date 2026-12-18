@@ -4,6 +4,8 @@
 *.out
 bin/
 dist/
+/forward/cmd/web/forward
+/website/website
 
 # 依赖
 node_modules/
@@ -28,5 +30,6 @@ data/
 Thumbs.db
 desktop.ini
 
-# 文档
-docs/
+# 本地会话与内部设计记录
+.superpowers/
+**/docs/superpowers/
