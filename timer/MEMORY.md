@@ -167,3 +167,5 @@ yaegi extract github.com/injoyai/<pkg>
 并执行 `go mod tidy`。
 
 **注意**: 添加新包后需同步更新 `editor.js` 中的 GO_HINTS、GO_SIGS、GO_IMPORTS 字典。
+
+- 2026-12-20 Monaco 0.52.2 加载器、模块和 Worker 统一使用国内 npmmirror 镜像。

@@ -597,10 +597,10 @@ var EditorSetup = (function () {
         // MonacoEnvironment
         self.MonacoEnvironment = {
             getWorkerUrl: function () {
-                return 'https://testingcf.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js';
+                return 'https://registry.npmmirror.com/monaco-editor/0.52.2/files/min/vs/base/worker/workerMain.js';
             }
         };
-        require.config({ paths: { vs: 'https://testingcf.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs' } });
+        require.config({ paths: { vs: 'https://registry.npmmirror.com/monaco-editor/0.52.2/files/min/vs' } });
         require(['vs/editor/editor.main'], function () {
             // Go 语言配置 (括号自动闭合)
             monaco.languages.setLanguageConfiguration('go', {
