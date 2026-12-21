@@ -12,6 +12,7 @@ node_modules/
 # 运行时数据与日志
 data/
 *.log
+/任务栏指标/stocks.txt
 
 # 爬虫图片
 *.jpg
