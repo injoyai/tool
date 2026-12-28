@@ -11,6 +11,6 @@ if [ -f "./$name.000" ]; then
 fi
 
 echo "上传至minio"
-cmd.exe /c "i upload minio ./$name.exe"
+i upload minio ./$name.exe
 
 sleep 2

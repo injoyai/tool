@@ -19,6 +19,8 @@ if [ -n "$PLATFORMS" ]; then
     # 多架构构建(需 docker buildx,且 --push 直接推送,不能只本地 load)
     docker buildx build \
         --platform "$PLATFORMS" \
+        --provenance=false \
+        --sbom=false \
         -t "$FULL_NAME:$VERSION" \
         -t "$FULL_NAME:latest" \
         --push .
