@@ -15,7 +15,6 @@ require (
 	github.com/injoyai/logs v1.0.12
 	github.com/injoyai/logs/v2 v2.0.0
 	github.com/injoyai/lorca v0.0.0-20241219020631-030018723d82
-	github.com/injoyai/notice v0.0.3
 	github.com/injoyai/tdx v0.0.87
 	github.com/traefik/yaegi v0.16.1
 	github.com/valyala/fasthttp v1.68.0

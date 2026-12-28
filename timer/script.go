@@ -11,14 +11,11 @@ import (
 	"time"
 
 	"github.com/injoyai/base/maps"
-	"github.com/injoyai/conv/cfg"
 	"github.com/injoyai/goutil/net/http"
 	"github.com/injoyai/goutil/net/ip"
 	"github.com/injoyai/goutil/oss"
 	"github.com/injoyai/goutil/oss/shell"
 	"github.com/injoyai/logs/v2"
-	"github.com/injoyai/notice/pkg/push"
-	"github.com/injoyai/notice/pkg/push/serverchan"
 	"github.com/injoyai/tdx"
 	"github.com/injoyai/tool/timer/lib"
 	"github.com/traefik/yaegi/interp"
@@ -233,17 +230,7 @@ func (s *scriptEngine) registerBuiltins() {
 		return "成功", nil
 	})
 
-	// ServerChan 发送消息到 Server 频道。
-	s.SetFunc("ServerChan", func(title, msg string) error {
-		key := cfg.GetString("notice.serverchan.key")
-		if key == "" {
-			return fmt.Errorf("notice.serverchan.key is empty")
-		}
-		return serverchan.New(key).Push(&push.Message{
-			Title:   title,
-			Content: msg,
-		})
-	})
+	s.SetFunc("ServerChan", serverChan)
 
 	// QuarkCheckin 夸克签到
 	s.SetFunc("QuarkCheckin", func(vcode, sign, kps string) (string, error) {

@@ -1,1 +1,6 @@
 #password: admin
+
+# Server酱 Max，环境变量 SERVERCHAN_SENDKEY 优先。请在本地 config.yaml 填写密钥。
+notice:
+  serverchan:
+    key: "" # scx-<数字 UID>-<24 位字母数字>

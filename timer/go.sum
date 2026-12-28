@@ -678,8 +678,6 @@ github.com/injoyai/logs/v2 v2.0.0 h1:uKYfKh3SiBNrY/htHRrFWhN7Rd940Jp/9A9Cs4mJlwA
 github.com/injoyai/logs/v2 v2.0.0/go.mod h1:dtiJXEx44N1JsU0lpq3ZmrC0+J0+e/7pIERcjUxE2lk=
 github.com/injoyai/lorca v0.0.0-20241219020631-030018723d82 h1:fuyn7C3rTWUciXtIFxsmZ6UzlEzldWPzwaqYgazTK+8=
 github.com/injoyai/lorca v0.0.0-20241219020631-030018723d82/go.mod h1:Dtac1G/egJ2cUYt+G6EQ8PxYK8APzXZcvpvNNpTgoRY=
-github.com/injoyai/notice v0.0.3 h1:N6ZqF+wzBJYu1Wb9sQ070tH0czqOTSU93kyt2tYivYU=
-github.com/injoyai/notice v0.0.3/go.mod h1:zOBWnOWo6FPg6BHI/XYSVO7mzD3nna85NrZpbk1S98I=
 github.com/injoyai/tdx v0.0.86 h1:LJ+nqlF6NmS9sLPleY2NaLEaLV+K7H5MOks8/BXmsow=
 github.com/injoyai/tdx v0.0.86/go.mod h1:eeWABq2NWLlZPFsECucZM3K/sy1Li1QXLzAJsYPfwC4=
 github.com/injoyai/tdx v0.0.87 h1:RoWzb8k3H2t/kjeBpYycnJfjY/qqmrYFr0KhGUgbFd8=

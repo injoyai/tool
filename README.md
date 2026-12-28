@@ -20,6 +20,12 @@ go run ./cmd/server
 
 定时器默认使用 `timer/data/database/timer.db`，端口转发工具默认使用 `forward/data/forward.db`。两者也提供 Windows 托盘入口，可在对应项目目录执行 `go run ./cmd/tray`。
 
+### 定时器通知
+
+从 [Server酱 Max 控制台](https://max.ft07.com/) 的「Key 管理」复制 `scx-` 开头的 SendKey，设置环境变量 `SERVERCHAN_SENDKEY`，或在 `timer/config/config.yaml` 中填写 `notice.serverchan.key`（见[配置示例](timer/config/config.yaml.exmplate)）。环境变量优先。重启 timer 后，程序会按密钥自动选择[专属推送地址](https://doc.max.ft07.com/quickstart/)。
+
+Go 脚本继续调用 `i.ServerChan("任务完成", "消息正文")`，返回值为 `error`。Linux 的 `i.Notice(title, msg)` 共用该配置，Windows 的 `i.Notice(msg)` 仍发送桌面通知。旧版 `sctp` 和 `SCT` 密钥继续使用原接口。
+
 ## Windows 桌面工具
 
 | 项目 | 用途 | 运行方式 |

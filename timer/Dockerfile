@@ -48,4 +48,5 @@ ENTRYPOINT ["./server"]
 #   port      监听端口,默认 8078
 #   db        数据库路径,默认 ./data/database/timer.db
 #   password  登录密码(同 PASSWORD),留空则免登录
+#   SERVERCHAN_SENDKEY  Server酱 Max 推送密钥，优先于 notice.serverchan.key
 # 配置文件: 挂载到 /app/config/config.yaml (可选,环境变量优先级更高)

@@ -11,6 +11,7 @@ timer-v2/
 ├── model.go            # Timer 结构体 + xorm 模型
 ├── executor.go         # 多类型任务执行器(script/http/shell/webhook)
 ├── script.go           # yaegi Go 脚本引擎(i 包) + stdout 捕获
+├── serverchan.go       # Server酱 Max 和旧版推送，协议测试见 serverchan_test.go
 ├── log.go              # 执行日志模型 + ExecWithLog + WebSocket 通知
 ├── error_handler.go    # 全局错误处理脚本(onError + Setting 读写缓存)
 ├── error_handler_test.go # 错误处理测试
@@ -75,9 +76,14 @@ go build ./cmd/server && server.exe    # 访问 http://localhost:8078/
 - 模板文件 `config/config.yaml.exmplate` 可入库供参考
 - password 配置见下方「登录认证」
 
+### Server酱通知
+- `i.ServerChan(title, msg)` 与 Linux 的 `i.Notice(title, msg)` 共用发送逻辑。Windows 的 `i.Notice(msg)` 仍为桌面通知。
+- 优先读取非空环境变量 `SERVERCHAN_SENDKEY`，否则读取 `notice.serverchan.key`。Max 根据 `scx-` 密钥自动选择专属域名，使用 [POST /v1/send](https://doc.max.ft07.com/quickstart/) 和 Bearer 鉴权，HTTP 200 且有 `message_id` 表示受理。
+- `sctp` 和 `SCT` 继续走原有表单接口，URL 含密钥，不记录原始网络错误。
+
 ### 脚本编写 (Go 语法)
 脚本必须是完整 Go 程序(`package main` + `func main`)，可用的包:
-- **`i` 包** (内置函数): `i.Start`, `i.Ping`, `i.Notice`, `i.Dial`, `i.DialTCP`, `i.Print`, `i.Println`, `i.GetPrices`, `i.Set`, `i.Get`, `i.Del`
+- **`i` 包** (内置函数): `i.Start`, `i.Ping`, `i.Notice`, `i.ServerChan`, `i.Dial`, `i.DialTCP`, `i.Print`, `i.Println`, `i.GetPrices`, `i.Set`, `i.Get`, `i.Del`
 - **标准库**: fmt, time, net, encoding/json, strings 等
 - **injoyai 库**: conv, base/crypt/*, base/maps/*, base/coding, logs 等 (需 `import "github.com/injoyai/..."`)
 - `fmt.Println` 输出会被 `interp.Options.Stdout` 捕获，返回给前端展示
