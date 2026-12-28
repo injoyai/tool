@@ -74,12 +74,13 @@ go build ./cmd/server && server.exe    # 访问 http://localhost:8078/
 ### 配置文件 (config/config.yaml)
 - **已 gitignore，不入库**：含敏感信息(ServerChan key、夸克签到 token 等)，仅本地保留
 - 模板文件 `config/config.yaml.exmplate` 可入库供参考
+- Windows 托盘入口在 `cmd/tray/config.go` 中只为 `notice.serverchan.key` 补充用户目录 `%USERPROFILE%\AppData\Local\injoy\timer\config\config.yaml` 和程序目录 `config\config.yaml` 两个来源，取首个非空值。未命中时沿用工作目录和环境变量。单独调用 `cfg.WithFile` 不注册配置源，直接合并整份配置又会让空模板遮住有效密钥，并影响登录密码。修改后须退出托盘并重启。
 - password 配置见下方「登录认证」
 
 ### Server酱通知
 - `i.ServerChan(title, msg)` 与 Linux 的 `i.Notice(title, msg)` 共用发送逻辑。Windows 的 `i.Notice(msg)` 仍为桌面通知。
 - 优先读取非空环境变量 `SERVERCHAN_SENDKEY`，否则读取 `notice.serverchan.key`。Max 根据 `scx-` 密钥自动选择专属域名，使用 [POST /v1/send](https://doc.max.ft07.com/quickstart/) 和 Bearer 鉴权，HTTP 200 且有 `message_id` 表示受理。
-- `sctp` 和 `SCT` 继续走原有表单接口，URL 含密钥，不记录原始网络错误。
+- `sctp` 和 `SCT` 继续走原有表单接口。通知沿用旧版 goutil HTTP 客户端的连接设置，Max 只提取 UID，标题和正文交由服务端校验。网络错误去掉请求 URL 和密钥后返回给脚本。
 
 ### 脚本编写 (Go 语法)
 脚本必须是完整 Go 程序(`package main` + `func main`)，可用的包:

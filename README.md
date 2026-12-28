@@ -22,9 +22,16 @@ go run ./cmd/server
 
 ### 定时器通知
 
-从 [Server酱 Max 控制台](https://max.ft07.com/) 的「Key 管理」复制 `scx-` 开头的 SendKey，设置环境变量 `SERVERCHAN_SENDKEY`，或在 `timer/config/config.yaml` 中填写 `notice.serverchan.key`（见[配置示例](timer/config/config.yaml.exmplate)）。环境变量优先。重启 timer 后，程序会按密钥自动选择[专属推送地址](https://doc.max.ft07.com/quickstart/)。
+从 [Server酱 Max 控制台](https://max.ft07.com/) 的「Key 管理」复制 `scx-` 开头的 SendKey，在运行 timer 的电脑上设置环境变量 `SERVERCHAN_SENDKEY`，或在配置文件中填写 `notice.serverchan.key`（见[配置示例](timer/config/config.yaml.exmplate)）。非空的 `SERVERCHAN_SENDKEY` 优先。
+
+- Windows 托盘版依次查找 `%USERPROFILE%\AppData\Local\injoy\timer\config\config.yaml`、`timer.exe` 所在目录下的 `config\config.yaml`、工作目录下的 `config\config.yaml`，使用首个非空的通知密钥。登录密码等其他配置仍从工作目录和环境变量读取。
+- 服务端读取工作目录下的 `config/config.yaml`，Docker 容器内为 `/app/config/config.yaml`。
+
+修改后退出并重新启动 timer。程序会按密钥自动选择[专属推送地址](https://doc.max.ft07.com/quickstart/)。
 
 Go 脚本继续调用 `i.ServerChan("任务完成", "消息正文")`，返回值为 `error`。Linux 的 `i.Notice(title, msg)` 共用该配置，Windows 的 `i.Notice(msg)` 仍发送桌面通知。旧版 `sctp` 和 `SCT` 密钥继续使用原接口。
+
+测试时用 `fmt.Println(i.ServerChan("测试", "来自 timer"))` 查看返回值。`<nil>` 表示服务端已受理。遇到连接中断或超时，先查看控制台的推送记录，以免重复发送。
 
 ## Windows 桌面工具
 

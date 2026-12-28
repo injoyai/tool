@@ -4,18 +4,14 @@ import (
 	"fmt"
 	"net"
 
-	"github.com/injoyai/conv/cfg"
 	"github.com/injoyai/goutil/oss"
 	"github.com/injoyai/goutil/oss/tray"
 	"github.com/injoyai/lorca"
 	"github.com/injoyai/tool/timer"
 )
 
-func init() {
-	cfg.WithFile(oss.UserInjoyDir("/timer/config/config.yaml"))
-}
-
 func main() {
+	initTrayConfig(oss.UserInjoyDir("timer/config/config.yaml"), oss.ExecDir("config/config.yaml"))
 	db := oss.UserInjoyDir("/timer/database/timer.db")
 	// 系统自动分配空闲端口,tray 直接持有 listener 获知实际端口
 	ln, err := net.Listen("tcp", ":0")
