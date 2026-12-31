@@ -7,7 +7,7 @@
 | 项目 | 用途 | 启动命令 | 默认端口 |
 | --- | --- | --- | --- |
 | [timer](timer/) | 管理定时任务，支持 Go 脚本、HTTP 请求、Shell 命令和 Webhook，可查看执行日志 | `go run ./cmd/server` | 8078 |
-| [forward](forward/README.md) | 将本地端口收到的数据转发到指定地址，支持在网页上管理转发规则 | `go run ./cmd/web` | 8079 |
+| [forward](forward/README.md) | 在同一画布管理多个监听，共享按 IP、域名、数据或 JavaScript 分流的规则和转发目标 | `go run ./cmd/web` | 配置为 8078，未配置时为 8079 |
 
 ### 启动定时器
 
